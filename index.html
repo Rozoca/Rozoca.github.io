@@ -154,6 +154,47 @@
             .hero-meta-item a{overflow-wrap:anywhere}
             .method-steps{grid-template-columns:1fr}
         }
+
+        .hero{padding-top:6.25rem;padding-bottom:3.25rem}
+        .hero-title{max-width:780px;font-size:clamp(2rem,4.2vw,3.55rem);text-wrap:balance;margin-bottom:1.15rem}
+        .hero-label{margin-bottom:.8rem}
+        .hero-sub{margin-bottom:.8rem;font-weight:400}
+        .hero-summary{font-size:.875rem;color:var(--ink-light);margin-bottom:1.45rem}
+        .hero-meta{flex-direction:row;flex-wrap:wrap;gap:.45rem 1rem}
+        #casos{padding-top:3rem}
+        section[id]{scroll-margin-top:72px}
+        .fade-in{opacity:1;transform:none}
+        :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+        .lang-toggle{overflow:visible}
+        .lang-btn{min-height:32px}
+        .menu-toggle{background:transparent;border:1px solid var(--border);border-radius:4px;align-items:center;justify-content:center;min-width:44px;min-height:44px}
+        @media (max-width:930px){
+            nav{padding-inline:1rem}
+            .nav-right{gap:.65rem}
+            .menu-toggle{display:flex;order:2}
+            .nav-links{position:absolute;top:58px;left:0;width:100%;visibility:hidden;max-height:calc(100dvh - 58px);overflow:auto;background:var(--paper);align-items:stretch;flex-direction:column;gap:0;padding:.4rem 1rem .75rem;box-shadow:0 6px 12px rgba(0,0,0,.09);clip-path:none;transition:none}
+            .nav-links.active{visibility:visible;clip-path:none}
+            .nav-links li{text-align:left}
+            .nav-links a{display:block;padding:.7rem 0;font-size:.86rem}
+            .menu-toggle.is-active .bar:nth-child(1){transform:translateY(7px) rotate(45deg)}
+            .menu-toggle.is-active .bar:nth-child(2){opacity:0}
+            .menu-toggle.is-active .bar:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+            .lang-btn{min-height:44px;min-width:40px}
+        }
+        @media (max-width:760px){
+            .hero{padding:5.15rem 1.15rem 2rem}
+            .hero-inner{flex-direction:column;gap:1.4rem}
+            .hero-title{font-size:clamp(2rem,6.9vw,2.8rem)}
+            .hero-photo{width:93px}
+            .hero-buttons{flex-direction:row;align-items:stretch;gap:.5rem;margin-bottom:1rem}
+            .hero-buttons a{padding:.68rem .72rem;display:inline-flex;align-items:center;min-height:44px}
+            .section{padding-inline:1.15rem}
+            #casos{padding-top:2rem}
+        }
+        @media (prefers-reduced-motion:reduce){
+            html{scroll-behavior:auto}
+            *,*::before,*::after{transition:none!important;animation:none!important}
+        }
     </style>
 </head>
 <body>
@@ -162,18 +203,18 @@
     <div class="nav-inner">
         <a href="#" class="nav-name">Rodrigo Vidal</a>
         <div class="nav-right">
-            <div class="menu-toggle" id="mobile-menu"><span class="bar"></span><span class="bar"></span><span class="bar"></span></div>
+            <button type="button" class="menu-toggle" id="mobile-menu" aria-label="Menú de navegación" aria-controls="nav-links" aria-expanded="false"><span class="bar" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span></button>
             <ul class="nav-links" id="nav-links">
-                <li><a href="#brecha" data-i18n="nav.problem">El problema</a></li>
                 <li><a href="#casos" data-i18n="nav.cases">Casos</a></li>
+                <li><a href="#brecha" data-i18n="nav.problem">Enfoque</a></li>
                 <li><a href="#metodo" data-i18n="nav.method">Método</a></li>
                 <li><a href="#trayectoria" data-i18n="nav.trajectory">Trayectoria</a></li>
                 <li><a href="#laboratorio" data-i18n="nav.lab">Laboratorio</a></li>
                 <li><a href="#contacto" data-i18n="nav.contact">Contacto</a></li>
             </ul>
             <div class="lang-toggle">
-                <button class="lang-btn active" id="btn-es" onclick="setLang('es')">ES</button>
-                <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+                <button class="lang-btn active" id="btn-es" lang="es" aria-label="Español" aria-pressed="true" onclick="setLang('es')">ES</button>
+                <button class="lang-btn" id="btn-en" lang="en" aria-label="English" aria-pressed="false" onclick="setLang('en')">EN</button>
             </div>
         </div>
     </div>
@@ -183,15 +224,11 @@
     <div class="hero-inner">
         <div class="hero-text">
             <div class="hero-label" data-i18n="hero.label">Transformación &amp; Liderazgo</div>
-            <h1 class="hero-title" data-i18n="hero.title">Me contratan cuando hay que construir lo que no existe, ordenar lo que no funciona o transformar <em>lo que se ha quedado atrás.</em></h1>
-            <p class="hero-sub" data-i18n="hero.sub">+19 años en banca y sector financiero conectando pagos, transformación y mejora de procesos. Construyo modelos operativos, coordino migraciones críticas y desarrollo equipos capaces de sostener el cambio. Actualmente en Inversis.</p>
-            <div class="hero-metrics">
-                <span class="hero-metric"><strong data-i18n="metric.build">Crear</strong> <span data-i18n="hero.metric1">operaciones desde cero</span></span>
-                <span class="hero-metric"><strong data-i18n="metric.connect">Conectar</strong> <span data-i18n="hero.metric2">conocimiento compartido</span></span>
-                <span class="hero-metric"><strong data-i18n="metric.transform">Transformar</strong> <span data-i18n="hero.metric3">pagos y transformación</span></span>
-            </div>
+            <h1 class="hero-title" data-i18n="hero.title">Proyectos y <em>transformación operativa</em></h1>
+            <p class="hero-sub" data-i18n="hero.sub">Coordino proyectos que conectan negocio, operaciones y tecnología. Mi experiencia en banca incluye migraciones ISO 20022, diseño de modelos operativos y mejora de procesos.</p>
+            <p class="hero-summary" data-i18n="hero.summary">Más de 19 años en banca y servicios financieros · Actualmente en Inversis</p>
             <div class="hero-buttons">
-                <a href="#casos" class="btn-primary" data-i18n="hero.cta1">Ver cómo lo hago</a>
+                <a href="#casos" class="btn-primary" data-i18n="hero.cta1">Ver casos de liderazgo</a>
                 <a href="Rodrigo_Vidal_CV_ES.pdf" download="Rodrigo_Vidal_CV_ES.pdf" class="btn-secondary" target="_blank" data-i18n="hero.cta2">Descargar CV (PDF)</a>
             </div>
             <div class="hero-meta">
@@ -205,36 +242,6 @@
         </div>
     </div>
 </header>
-
-<div class="logos-bar">
-    <div class="logos-inner">
-        <span class="logo-item">Inversis</span>
-        <span class="logo-item">ING</span>
-        <span class="logo-item">Citibank</span>
-        <span class="logo-item">Telefónica</span>
-        <span class="logo-item">BME Group</span>
-        <span class="logo-item">Minsait</span>
-        <span class="logo-item">WiZink</span>
-        <span class="logo-item" data-i18n="logos.navy">Armada de Brasil</span>
-    </div>
-</div>
-
-<section class="section lang-fade" id="brecha">
-    <div class="container fade-in">
-        <div class="section-label" data-i18n="brecha.label">El problema</div>
-        <h2 data-i18n="brecha.h2">La brecha que pocas<br><em>organizaciones resuelven.</em></h2>
-        <div class="brecha-cols">
-            <div class="brecha-col">
-                <h3 data-i18n="brecha.col1.h3">El desajuste</h3>
-                <p data-i18n="brecha.col1.p">Los equipos que entienden cómo funcionan los sistemas por dentro y los que toman decisiones de negocio trabajan desconectados. Esa desconexión genera ineficiencias, falta de control y decisiones mal informadas.</p>
-            </div>
-            <div class="brecha-col">
-                <h3 data-i18n="brecha.col2.h3">Lo que hago</h3>
-                <p data-i18n="brecha.col2.p">Cierro esa brecha: traduzco complejidad técnica y operativa en decisiones que se pueden ejecutar. No diseño soluciones teóricas. Las implemento, construyo los equipos que las sostienen y dejo capacidad instalada.</p>
-            </div>
-        </div>
-    </div>
-</section>
 
 <section class="section section-warm lang-fade" id="casos">
     <div class="container fade-in">
@@ -282,6 +289,36 @@
                 <div class="caso-badges"><span class="badge" data-i18n="badge.04.0">Control bancario</span><span class="badge" data-i18n="badge.04.1">Tesorería corporativa</span><span class="badge" data-i18n="badge.04.2">Pyxis / SAP</span></div>
             </div>
 
+        </div>
+    </div>
+</section>
+
+<div class="logos-bar">
+    <div class="logos-inner">
+        <span class="logo-item">Inversis</span>
+        <span class="logo-item">ING</span>
+        <span class="logo-item">Citibank</span>
+        <span class="logo-item">Telefónica</span>
+        <span class="logo-item">BME Group</span>
+        <span class="logo-item">Minsait</span>
+        <span class="logo-item">WiZink</span>
+        <span class="logo-item" data-i18n="logos.navy">Armada de Brasil</span>
+    </div>
+</div>
+
+<section class="section lang-fade" id="brecha">
+    <div class="container fade-in">
+        <div class="section-label" data-i18n="brecha.label">Enfoque</div>
+        <h2 data-i18n="brecha.h2">Me contratan para construir lo que no existe y <em>ordenar lo que no funciona.</em></h2>
+        <div class="brecha-cols">
+            <div class="brecha-col">
+                <h3 data-i18n="brecha.col1.h3">El desajuste</h3>
+                <p data-i18n="brecha.col1.p">Los equipos que entienden cómo funcionan los sistemas por dentro y los que toman decisiones de negocio trabajan desconectados. Esa desconexión genera ineficiencias, falta de control y decisiones mal informadas.</p>
+            </div>
+            <div class="brecha-col">
+                <h3 data-i18n="brecha.col2.h3">Lo que hago</h3>
+                <p data-i18n="brecha.col2.p">Cierro esa brecha: traduzco complejidad técnica y operativa en decisiones que se pueden ejecutar. No diseño soluciones teóricas. Las implemento, construyo los equipos que las sostienen y dejo capacidad instalada.</p>
+            </div>
         </div>
     </div>
 </section>
@@ -465,23 +502,23 @@ const T = {
     "badge.04.1": "Tesorería corporativa",
     "badge.04.2": "Pyxis / SAP",
     "tray.earlier": "Experiencia previa",
-    "nav.problem": "El problema",
+    "nav.problem": "Enfoque",
     "nav.cases": "Casos",
     "nav.method": "Método",
     "nav.trajectory": "Trayectoria",
     "nav.lab": "Laboratorio",
     "nav.contact": "Contacto",
     "hero.label": "Transformación & Liderazgo",
-    "hero.title": "Me contratan cuando hay que construir lo que no existe, ordenar lo que no funciona o transformar <em>lo que se ha quedado atrás.</em>",
-    "hero.sub": "+19 años en banca y sector financiero conectando pagos, transformación y mejora de procesos. Construyo modelos operativos, coordino migraciones críticas y desarrollo equipos capaces de sostener el cambio. Actualmente en Inversis.",
+    "hero.title": "Proyectos y <em>transformación operativa</em>",
+    "hero.sub": "Coordino proyectos que conectan negocio, operaciones y tecnología. Mi experiencia en banca incluye migraciones ISO 20022, diseño de modelos operativos y mejora de procesos.",
     "hero.metric1": "operaciones desde cero",
     "hero.metric2": "conocimiento compartido",
     "hero.metric3": "pagos y transformación",
-    "hero.cta1": "Ver cómo lo hago",
+    "hero.cta1": "Ver casos de liderazgo",
     "hero.cta2": "Descargar CV (PDF)",
     "logos.navy": "Armada de Brasil",
-    "brecha.label": "El problema",
-    "brecha.h2": "La brecha que pocas<br><em>organizaciones resuelven.</em>",
+    "brecha.label": "Enfoque",
+    "brecha.h2": "Me contratan para construir lo que no existe y <em>ordenar lo que no funciona.</em>",
     "brecha.col1.h3": "El desajuste",
     "brecha.col1.p": "Los equipos que entienden cómo funcionan los sistemas por dentro y los que toman decisiones de negocio trabajan desconectados. Esa desconexión genera ineficiencias, falta de control y decisiones mal informadas.",
     "brecha.col2.h3": "Lo que hago",
@@ -589,6 +626,7 @@ const T = {
     "contact.langs.label": "Idiomas",
     "contact.langs.val": "Portugués nativo · Español bilingüe · Inglés B2+",
     "contact.cta": "Enviar email",
+    "hero.summary": "Más de 19 años en banca y servicios financieros · Actualmente en Inversis",
   },
   en: {
     "tray0.role": "Payments, transformation and process improvement",
@@ -610,23 +648,23 @@ const T = {
     "badge.04.1": "Corporate treasury",
     "badge.04.2": "Pyxis / SAP",
     "tray.earlier": "Earlier experience",
-    "nav.problem": "The problem",
+    "nav.problem": "Approach",
     "nav.cases": "Cases",
     "nav.method": "Method",
     "nav.trajectory": "Career",
     "nav.lab": "Lab",
     "nav.contact": "Contact",
     "hero.label": "Transformation & Leadership",
-    "hero.title": "I'm brought in when something needs to be built from scratch, fixed when it's broken, or transformed <em>when it's been left behind.</em>",
-    "hero.sub": "19+ years in banking and financial services, connecting payments, transformation and process improvement. I build operating models, coordinate critical migrations and develop teams that sustain change. Currently at Inversis.",
+    "hero.title": "Projects and <em>operational transformation</em>",
+    "hero.sub": "I coordinate projects that bring business, operations and technology teams together. My banking experience includes ISO 20022 migrations, operating model design and process improvement.",
     "hero.metric1": "operations built from scratch",
     "hero.metric2": "shared expertise",
     "hero.metric3": "payments and transformation",
-    "hero.cta1": "See how I do it",
+    "hero.cta1": "See leadership cases",
     "hero.cta2": "Download CV (PDF)",
     "logos.navy": "Brazilian Navy",
-    "brecha.label": "The problem",
-    "brecha.h2": "The gap few<br><em>organisations solve.</em>",
+    "brecha.label": "Approach",
+    "brecha.h2": "I build what’s missing and <em>fix what isn’t working.</em>",
     "brecha.col1.h3": "The disconnect",
     "brecha.col1.p": "The teams that understand how systems work internally and those making business decisions operate in silos. That disconnect creates inefficiency, lack of control, and poorly informed decisions.",
     "brecha.col2.h3": "What I do",
@@ -734,11 +772,13 @@ const T = {
     "contact.langs.label": "Languages",
     "contact.langs.val": "Portuguese (native) · Spanish (bilingual) · English B2+",
     "contact.cta": "Send email",
+    "hero.summary": "19+ years in banking and financial services · Currently at Inversis",
   }
 };
 
 // ─── ENGINE ──────────────────────────────────────────────────────────────────
-let currentLang = localStorage.getItem('rv_lang');
+let currentLang;
+try { currentLang = localStorage.getItem('rv_lang'); } catch {}
 if (currentLang !== 'es' && currentLang !== 'en') currentLang = navigator.language.startsWith('en') ? 'en' : 'es';
 
 function applyLang(lang) {
@@ -749,6 +789,9 @@ function applyLang(lang) {
     }
   });
   document.documentElement.lang = lang;
+  document.getElementById('mobile-menu').setAttribute('aria-label', lang === 'es' ? 'Menú de navegación' : 'Navigation menu');
+  document.getElementById('btn-es').setAttribute('aria-pressed', String(lang === 'es'));
+  document.getElementById('btn-en').setAttribute('aria-pressed', String(lang === 'en'));
   document.querySelectorAll('[download]').forEach(el => {
     const file = lang === 'en' ? 'Rodrigo_Vidal_CV_EN.pdf' : 'Rodrigo_Vidal_CV_ES.pdf';
     el.href = file;
@@ -769,12 +812,12 @@ function setLang(lang) {
   document.querySelectorAll('.lang-fade').forEach(el => el.classList.add('switching'));
   setTimeout(() => {
     currentLang = lang;
-    localStorage.setItem('rv_lang', lang);
+    try { localStorage.setItem('rv_lang', lang); } catch {}
     applyLang(lang);
     // Update URL param without reload
     const url = new URL(window.location);
     url.searchParams.set('lang', lang);
-    window.history.replaceState({}, '', url);
+    try { window.history.replaceState({}, '', url); } catch {}
     document.querySelectorAll('.lang-fade').forEach(el => el.classList.remove('switching'));
   }, 180);
 }
@@ -785,23 +828,32 @@ if (urlLang === 'en' || urlLang === 'es') currentLang = urlLang;
 applyLang(currentLang);
 
 // ─── SCROLL FADE ─────────────────────────────────────────────────────────────
-const obs = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-}, { threshold: 0.1 });
-document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+
 
 // ─── MOBILE MENU ─────────────────────────────────────────────────────────────
 const mobileMenu = document.getElementById('mobile-menu');
 const navLinksList = document.getElementById('nav-links');
-mobileMenu.addEventListener('click', () => {
-    mobileMenu.classList.toggle('is-active');
-    navLinksList.classList.toggle('active');
-});
-navLinksList.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-        mobileMenu.classList.remove('is-active');
-        navLinksList.classList.remove('active');
-    });
+const smallNav = matchMedia('(max-width: 930px)');
+function setMenu(open) {
+    const expanded = smallNav.matches && open;
+    mobileMenu.setAttribute('aria-expanded', String(expanded));
+    mobileMenu.classList.toggle('is-active', expanded);
+    navLinksList.classList.toggle('active', expanded);
+    navLinksList.inert = smallNav.matches && !expanded;
+}
+setMenu(false);
+smallNav.addEventListener('change', () => setMenu(false));
+mobileMenu.addEventListener('click', () => setMenu(mobileMenu.getAttribute('aria-expanded') !== 'true'));
+navLinksList.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    if (!smallNav.matches) return;
+    setMenu(false);
+    const target = document.querySelector(link.hash);
+    if (target) { target.tabIndex = -1; target.focus({preventScroll:true}); }
+}));
+document.getElementById('nav').addEventListener('keydown', e => {
+    if (e.key === 'Escape' && mobileMenu.getAttribute('aria-expanded') === 'true') {
+        setMenu(false); mobileMenu.focus();
+    }
 });
 </script>
 
